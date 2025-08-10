@@ -4,12 +4,18 @@
       <a-layout-header class="header">
         <GlobalHeader />
       </a-layout-header>
-      <a-layout-content class="content">
-        <router-view />
-      </a-layout-content>
+      <!-- 侧边栏和内容-->
+      <a-layout>
+        <GlobalSider class="sider" />
+        <a-layout-content class="content">
+          <router-view />
+        </a-layout-content>
+      </a-layout>
+      <div style="margin-bottom: 10px;" />
       <a-layout-footer class="footer">
-        <a href="https://www.dlut.edu.cn/" target="_blank">
-          大连理工大学 by 曾航宇
+        <BankOutlined />
+        <a href="https://www.dlut.edu.cn/" target="_blank" style="color: black;">
+          大连理工大学 <GithubOutlined/> 曾航宇
         </a>
       </a-layout-footer>
     </a-layout>
@@ -18,6 +24,8 @@
 
 <script setup lang="ts">
 import GlobalHeader from "@/components/GlobalHeader.vue";
+import GlobalSider from '@/components/GlobalSider.vue'
+import { BankOutlined, GithubOutlined } from '@ant-design/icons-vue'
 </script>
 
 
@@ -39,10 +47,18 @@ import GlobalHeader from "@/components/GlobalHeader.vue";
 }
 #basicLayout .header {
   padding-inline: 20px;
-  margin-bottom: 16px;
+  margin-bottom: 2px;
   color: unset;
   background: white;
 }
-
+#basicLayout .sider {
+  background: #fff;
+  padding-top: 20px;
+  border-right: 0.5px solid #eee;
+}
+#basicLayout :deep(.ant-menu-root) {
+  border-bottom: none !important;
+  border-inline-end: none !important;
+}
 </style>
 
